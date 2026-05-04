@@ -48,16 +48,17 @@
     </div>
 
     <div class="header-contact">
-      <span
+      <button
+        type="button"
         style="transform: translateY({slideY}%); cursor: pointer"
-         onclick={() => send({ type: 'TOGGLE_MENU' })}
+        onclick={() => send({ type: 'TOGGLE_MENU' })}
       >
         {#if $siteContext.menuOpen}
           Close
         {:else}
           Menu
         {/if}
-      </span>
+      </button>
     </div>
   </div>
 </header>

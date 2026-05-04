@@ -10,10 +10,10 @@
       <a href="mailto:hello@obys.agency">hello@obys.agency</a>
     </p>
     <div style="display:flex;gap:2rem;font-size:1rem;color:#999">
-      <a href="#">Instagram</a>
-      <a href="#">Twitter</a>
-      <a href="#">LinkedIn</a>
-      <a href="#">Behance</a>
+      <a href="https://instagram.com">Instagram</a>
+      <a href="https://twitter.com">Twitter</a>
+      <a href="https://linkedin.com">LinkedIn</a>
+      <a href="https://behance.net">Behance</a>
     </div>
   </div>
 
