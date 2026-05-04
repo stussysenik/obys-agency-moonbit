@@ -1,76 +1,63 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
-  import { startAnimationLoop, stopAnimationLoop, rawScroll, computedFrame, viewport, siteContext } from './lib/stores';
+  import { computedFrame, rawScroll, startAnimationLoop, stopAnimationLoop, send } from './lib/stores';
   import Preloader from './lib/Preloader.svelte';
   import Logo from './lib/Logo.svelte';
   import Header from './lib/Header.svelte';
-  import HeroSection from './lib/HeroSection.svelte';
+  import FixedInfo from './lib/FixedInfo.svelte';
+  import HeroWork from './lib/HeroWork.svelte';
+  import WorkGrid from './lib/WorkGrid.svelte';
   import AboutSection from './lib/AboutSection.svelte';
-  import WorkSection from './lib/WorkSection.svelte';
   import Footer from './lib/Footer.svelte';
+  import WebGLCanvas from './lib/WebGLCanvas.svelte';
 
-  let mainEl: HTMLElement;
-  let scrollHeight = 0;
-  let isPreloaderDone = false;
+  let preloaderDone = false;
+  let pageHeight = 0;
 
-  $: if ($computedFrame?.isPreloaderComplete) {
-    isPreloaderDone = true;
+  $: if ($computedFrame.isPreloaderComplete && !preloaderDone) {
+    preloaderDone = true;
     document.body.classList.remove('loading');
-    document.body.classList.remove('preloader-active');
+    send({ type: 'PRELOADER_COMPLETE' });
   }
 
   onMount(() => {
-    document.body.classList.add('preloader-active');
-    document.body.classList.add('loading');
-
-    viewport.set({ width: window.innerWidth, height: window.innerHeight });
-
-    const onResize = () => viewport.set({ width: window.innerWidth, height: window.innerHeight });
-    window.addEventListener('resize', onResize);
-
-    // Use wheel event for scroll tracking (no actual scrolling needed - we're using a virtual scroller)
-    const onWheel = (e: WheelEvent) => {
-      // In production, we'd use a virtual scroll container
-      // For now, track actual page scroll
-    };
-    window.addEventListener('wheel', onWheel, { passive: true });
-
-    // Track real scroll position
-    const onScroll = () => {
-      rawScroll.set(window.scrollY);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-
     startAnimationLoop();
+
+    const onScroll = () => rawScroll.set(window.scrollY);
+    const onResize = () => {
+      pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    onResize();
 
     return () => {
       stopAnimationLoop();
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('wheel', onWheel);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
     };
-  });
-
-  onDestroy(() => {
-    stopAnimationLoop();
   });
 </script>
 
-<div class="app-container">
-  {#if !isPreloaderDone}
-    <Preloader />
-  {/if}
+<WebGLCanvas />
 
-  <Logo />
-  <Header />
+{#if !preloaderDone}
+  <Preloader />
+{/if}
 
-  <main bind:this={mainEl}>
-    <HeroSection />
-    <AboutSection />
-    <WorkSection />
-    <Footer />
-  </main>
-</div>
+<Logo />
+<Header />
+<FixedInfo />
 
-<!-- Spacer for scroll height -->
-<div style="height:400vh;pointer-events:none;" aria-hidden="true"></div>
+<main>
+  <div class="page_">
+    <div class="page">
+      <HeroWork />
+      <WorkGrid />
+      <AboutSection />
+      <div style="height:100svh;pointer-events:none" aria-hidden="true"></div>
+      <Footer />
+    </div>
+  </div>
+</main>

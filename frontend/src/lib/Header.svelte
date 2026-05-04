@@ -2,62 +2,37 @@
   import { computedFrame, siteContext, send } from './stores';
 
   $: slideY = $computedFrame.headerSlide;
-
-  function onMenuEnter() {
-    send({ type: 'LOGO_SPREAD' });
-  }
-
-  function onMenuLeave() {
-    send({ type: 'LOGO_SHRINK' });
-  }
+  $: isShrink = $computedFrame.isPreloaderComplete;
 </script>
 
-<header class="header">
-  <div class="header-title">
-    <svg viewBox="0 0 200 30" fill="none">
-      <path
-        d="M10 20l20 -10l0 20M35 10l0 20M50 10l0 20M65 10l0 20M80 10l0 20l20 0l0 -10l-10 0M110 10l0 20M125 10l20 0l0 20l-20 0z"
-        stroke="currentColor"
-        stroke-width="2"
-        fill="none"
-      />
+<header id="header">
+  <div id="header-title" class:is-shrink={isShrink}>
+    <svg viewBox="0 0 120 25" fill="none">
+      <path d="M5 18l15 -8l0 16M25 8l0 16M40 8l0 16M55 8l0 16M70 8l0 16l15 0l0 -8l-8 0M95 8l0 16M110 8l15 0l0 16l-15 0z"
+        stroke="currentColor" stroke-width="2.5" fill="none"/>
     </svg>
   </div>
 
-  <div class="header-right">
-    <nav
-      class="header-menu"
-      onmouseenter={onMenuEnter}
-      onmouseleave={onMenuLeave}
-    >
-      <a href="#work" style="transform: translateY({slideY}%)">
-        <span>Work</span>
-      </a>
-      <a href="#about" style="transform: translateY({slideY}%)">
-        <span>About</span>
-      </a>
-      <a href="#contact" style="transform: translateY({slideY}%)">
-        <span>Contact</span>
-      </a>
+  <div id="header-right">
+    <nav id="header-menu">
+      {#each ['Work', 'About', 'Contact'] as item}
+        <a href="#{item.toLowerCase()}" style="transform:translateY({slideY}%)">
+          <span>{item}</span>
+        </a>
+      {/each}
     </nav>
 
-    <div class="header-time">
-      <span style="transform: translateY({slideY}%)">
-        {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+    <div id="header-time">
+      <span style="transform:translateY({slideY}%)">
+        {new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
       </span>
     </div>
 
-    <div class="header-contact">
-      <button
-        type="button"
-        style="transform: translateY({slideY}%); cursor: pointer"
-        onclick={() => send({ type: 'TOGGLE_MENU' })}
-      >
-        {#if $siteContext.menuOpen}
-          Close
-        {:else}
-          Menu
-        {/if}
+    <div id="header-contact_">
+      <button id="header-contact" type="button"
+        style="transform:translateY({slideY}%)"
+        onclick={() => send({ type: 'TOGGLE_MENU' })}>
+        {#if $siteContext.menuOpen}Close{:else}Menu{/if}
       </button>
     </div>
   </div>

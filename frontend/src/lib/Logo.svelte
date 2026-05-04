@@ -1,80 +1,43 @@
 <script lang="ts">
-  import { computedFrame, siteContext } from './stores';
+  import { computedFrame } from './stores';
 
   $: logoW = $computedFrame.logoW;
   $: logoY = $computedFrame.logoY;
-  $: isSpread = $siteContext.logoSpread;
+  $: isDone = $computedFrame.isPreloaderComplete;
 
-  // Moonbit-computed CSS variables
-  $: cssVars = `
-    --logo-w: ${logoW}rem;
-    --logo-y: ${logoY}px;
-  `;
-
-  // Dynamic <style> for CSS variable injection
-  let logoEl: HTMLDivElement;
+  let logoEl: HTMLElement;
   $: if (logoEl) {
     logoEl.style.setProperty('--logo-w', `${logoW}rem`);
     logoEl.style.setProperty('--logo-y', `${logoY}px`);
+    logoEl.style.setProperty('--logo-y1', `${logoY * 0.7}px`);
   }
 </script>
 
-<div
-  class="logo"
-  class:is-spread={isSpread}
-  class:is-on={$computedFrame.isPreloaderComplete}
-  bind:this={logoEl}
->
-  <svg viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
-    <!-- Left part of O -->
-    <g class="logo-l">
-      <path
-        d="M30 10C18 10 10 20 10 30C10 40 18 50 30 50"
-        stroke="currentColor"
-        stroke-width="4"
-        fill="none"
-        stroke-linecap="round"
-      />
+<div id="logo" class:is-on={isDone} bind:this={logoEl}>
+  <svg viewBox="0 0 120 55" fill="none">
+    <!-- O (left half of globe → O) -->
+    <g id="logo-l" transform="translate(0,0)">
+      <path d="M25 10C15 10 8 18 8 27.5C8 37 15 45 25 45"
+        stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/>
     </g>
-    <!-- Right part of B -->
-    <g class="logo-r">
-      <path
-        d="M90 10l20 0l0 15l-15 0l15 0l0 15l-20 0"
-        stroke="currentColor"
-        stroke-width="4"
-        fill="none"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
+    <!-- Center letters: B Y S (individual verticals) -->
+    <g id="logo-c">
+      <!-- B -->
+      <path d="M35 10l0 35M42 10l0 35M49 10l0 35"
+        stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M35 10l14 0l0 8l-14 0M35 22l10 0l0 8l-10 0M35 37l14 0"
+        stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Y -->
+      <path d="M56 10l8 13l0 22M56 10l8 13"
+        stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- S -->
+      <path d="M85 10l-12 0l0 9l10 0c2 0 4 1 4 4l0 0c0 3 -2 5 -4 5l-12 0"
+        stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-    <!-- Y -->
-    <g class="logo-center">
-      <path
-        d="M55 10l10 20l10 -20"
-        stroke="currentColor"
-        stroke-width="4"
-        fill="none"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
-      <path
-        d="M65 30l0 20"
-        stroke="currentColor"
-        stroke-width="4"
-        fill="none"
-        stroke-linecap="round"
-      />
-    </g>
-    <!-- S -->
-    <g class="logo-s">
-      <path
-        d="M110 15l-10 -5l-10 0l0 10l10 0l0 10l-10 0l10 5"
-        stroke="currentColor"
-        stroke-width="4"
-        fill="none"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
+    <!-- R (forms right half of globe → R) -->
+    <g id="logo-r" transform="translate(0,0)">
+      <path d="M108 10l0 35M108 10l12 0c3 0 5 2 5 5l0 3c0 3 -2 5 -5 5l-12 0"
+        stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
   </svg>
 </div>

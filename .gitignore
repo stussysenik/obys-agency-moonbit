@@ -5,3 +5,5 @@ _build/
 *.wasm
 .DS_Store
 *.log
+_source/
+www/

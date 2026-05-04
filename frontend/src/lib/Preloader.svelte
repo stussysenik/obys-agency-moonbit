@@ -1,20 +1,17 @@
 <script lang="ts">
   import { computedFrame } from './stores';
+
+  $: pct = $computedFrame.preloaderPct;
+  $: barX = $computedFrame.preloaderX;
+  $: displayPct = Math.round(pct * 100);
 </script>
 
-{#if !$computedFrame.isPreloaderComplete}
-  <div class="preloader">
-    <div class="preloader-bg"></div>
-
-    <div class="preloader-bar">
-      <div
-        class="preloader-bar-inner"
-        style="transform: translateX({$computedFrame.preloaderX}%)"
-      ></div>
-    </div>
-
-    <div class="preloader-pct">
-      <span>{Math.round($computedFrame.preloaderPct * 100)}%</span>
-    </div>
+<div id="preloader">
+  <div id="preloader-bg"></div>
+  <div id="prg">
+    <div style="transform:translateX({barX}%)"></div>
   </div>
-{/if}
+  <div id="preloader-prg">
+    {displayPct < 10 ? '0' + displayPct : String(displayPct)}
+  </div>
+</div>
