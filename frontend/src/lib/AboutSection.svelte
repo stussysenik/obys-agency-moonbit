@@ -74,7 +74,7 @@
               {line}
             </span>
           {:else}
-            <span class="ln" style="transform: translateY({aboutLines[i]}%)">
+            <span class="ln" style="transform: translateY({aboutLines[i] ?? 102}%)">
               {line}
             </span>
           {/if}
@@ -87,14 +87,13 @@
   <div class="about-footer">
     <div>
       <h2 style="color:#c9c9c9">Our Awards</h2>
-      <p>Awwwards SOTD ×3</p>
+      <p>Awwwards SOTD &times;3</p>
       <p>FWA Site of the Day</p>
       <p>CSS Design Awards</p>
     </div>
     <div>
       <a href="#contact">
-        <span>Get in touch</span>
-        <span><div class="l"><div></div></div></span>
+        Get in touch
       </a>
     </div>
   </div>

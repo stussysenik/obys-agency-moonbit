@@ -50,7 +50,7 @@
     <div class="header-contact">
       <span
         style="transform: translateY({slideY}%); cursor: pointer"
-        on:click={() => send({ type: 'TOGGLE_MENU' })}
+         onclick={() => send({ type: 'TOGGLE_MENU' })}
       >
         {#if $siteContext.menuOpen}
           Close

@@ -1,1 +1,7 @@
-package obys_agency/core
+import {
+  "moonbitlang/core/math" @math,
+}
+
+options(
+  "is-main": true,
+)

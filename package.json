@@ -1,0 +1,15 @@
+{
+  "name": "obys-agency-moonbit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "cd frontend && bun dev",
+    "build:moonbit": "cd moonbit && moon build --target wasm && cp _build/wasm/debug/build/src/src.wasm ../frontend/public/obys_engine.wasm",
+    "build:frontend": "cd frontend && bun run build",
+    "build": "bun run build:moonbit && bun run build:frontend",
+    "preview": "cd frontend && bun preview",
+    "check": "cd moonbit && moon check",
+    "clean": "rm -rf moonbit/_build frontend/dist frontend/node_modules"
+  }
+}

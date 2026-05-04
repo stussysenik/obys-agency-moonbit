@@ -32,7 +32,7 @@
       class="work-item"
       style="--gr: {pos.gr}; --gc: {pos.gc}"
     >
-      <a href="#" class="work-item-image">
+      <a href="#work" class="work-item-image">
         <img src={project.image} alt={project.title} loading="lazy" />
       </a>
       <div style="display:flex;justify-content:space-between;align-items:start">
