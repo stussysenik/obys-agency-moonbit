@@ -1,0 +1,34 @@
+package obys_agency/core/math
+
+pub fn lerp(a : Double, b : Double, t : Double) -> Double = a + (b - a) * t
+
+pub fn clamp(x : Double, min : Double, max : Double) -> Double {
+  if x < min { min } else if x > max { max } else { x }
+}
+
+pub fn inverse_lerp(a : Double, b : Double, v : Double) -> Double = (v - a) / (b - a)
+
+pub fn map_range(
+  value : Double,
+  in_min : Double,
+  in_max : Double,
+  out_min : Double,
+  out_max : Double
+) -> Double = lerp(out_min, out_max, inverse_lerp(in_min, in_max, value))
+
+pub fn smoothstep(edge0 : Double, edge1 : Double, x : Double) -> Double {
+  let t = clamp(inverse_lerp(edge0, edge1, x), 0.0, 1.0)
+  t * t * (3.0 - 2.0 * t)
+}
+
+pub fn normalize_scroll(scroll_y : Double, element_top : Double, element_height : Double) -> Double {
+  let start = element_top
+  let end = element_top + element_height
+  clamp(inverse_lerp(start, end, scroll_y), 0.0, 1.0)
+}
+
+pub fn parabolic(d : Double) -> Double = d * (2.0 - d)
+
+pub fn wrap_index(index : Int, length : Int) -> Int = index % length
+
+pub fn modulo(a : Double, b : Double) -> Double = a - (a.to_int() / b.to_int()).to_double() * b

@@ -1,0 +1,142 @@
+package obys_agency/core/timeline
+
+pub struct ScrollTimeline {
+  target : Double
+  current : Double
+  velocity : Double
+  ease : Double
+  is_smooth : Bool
+  max_scroll : Double
+  multiplier : Double
+  lerp_factor : Double
+  clamped : Bool
+}
+
+pub fn ScrollTimeline::new() -> ScrollTimeline {
+  {
+    target: 0.0,
+    current: 0.0,
+    velocity: 0.0,
+    ease: 0.1,
+    is_smooth: true,
+    max_scroll: 0.0,
+    multiplier: 1.0,
+    lerp_factor: 0.1,
+    clamped: true,
+  }
+}
+
+pub fn ScrollTimeline::set_config(
+  self : ScrollTimeline,
+  ease~ : Double = 0.1,
+  multiplier~ : Double = 1.0,
+  lerp_factor~ : Double = 0.1,
+  is_smooth~ : Bool = true
+) -> ScrollTimeline {
+  { ..self, ease, multiplier, lerp_factor, is_smooth }
+}
+
+pub fn ScrollTimeline::set_max_scroll(self : ScrollTimeline, max_scroll : Double) -> ScrollTimeline {
+  { ..self, max_scroll }
+}
+
+pub fn ScrollTimeline::set_target(self : ScrollTimeline, target : Double) -> ScrollTimeline {
+  { ..self, target }
+}
+
+pub fn ScrollTimeline::raf(self : ScrollTimeline, dt~ : Double = 0.016) -> ScrollTimeline {
+  if !self.is_smooth {
+    return { ..self, current: self.target, velocity: 0.0 }
+  }
+
+  let t = 1.0 - self.lerp_factor
+  if self.lerp_factor >= 1.0 {
+    return { ..self, current: self.target, velocity: 0.0 }
+  }
+
+  let new_current = math.lerp(self.current, self.target, 1.0 - t)
+  let new_velocity = (new_current - self.current) / dt
+
+  let clamped_current = if self.clamped && self.max_scroll > 0.0 {
+    math.clamp(new_current, 0.0, self.max_scroll)
+  } else {
+    new_current
+  }
+
+  { ..self, current: clamped_current, velocity: new_velocity }
+}
+
+pub fn ScrollTimeline::get_progress(self : ScrollTimeline, start : Double, end : Double) -> Double {
+  math.normalize_scroll(self.current, start, end)
+}
+
+pub fn ScrollTimeline::get_velocity_ms(self : ScrollTimeline) -> Double = self.velocity * 1000.0
+
+pub fn ScrollTimeline::is_scrolling(self : ScrollTimeline) -> Bool {
+  self.velocity.abs() > 0.01
+}
+
+// Stagger engine - distribute delays across elements
+pub fn calculate_stagger(
+  element_index : Int,
+  total_elements : Int,
+  stagger_amount : Double,
+  start_progress : Double,
+  end_progress : Double
+) -> Double {
+  let base = element_index.to_double() * stagger_amount
+  let total_range = total_elements.to_double() * stagger_amount
+  let offset = if total_range > 0.0 { base / total_range } else { 0.0 }
+  math.lerp(start_progress, end_progress, offset)
+}
+
+// Calculate how much a single element should be revealed based on progress
+pub fn calculate_reveal(
+  progress : Double,
+  element_stagger_start : Double,
+  element_stagger_end : Double,
+  easing_type : easing.EasingType
+) -> Double {
+  let local_progress = math.inverse_lerp(element_stagger_start, element_stagger_end, progress)
+  let clamped = math.clamp(local_progress, 0.0, 1.0)
+  easing.apply_easing(clamped, easing_type)
+}
+
+// Line animation values
+pub fn calculate_line_position(
+  scroll_progress : Double,
+  line_index : Int,
+  total_lines : Int,
+  stagger~ : Double = 0.05,
+  easing~ : easing.EasingType = easing.EaseOutExpo
+) -> Double {
+  let start = calculate_stagger(line_index, total_lines, stagger, -0.1, 0.0)
+  let end = calculate_stagger(line_index, total_lines, stagger, 0.0, 1.0)
+  let reveal = calculate_reveal(scroll_progress, start, end, easing)
+  // translateY: 102% when hidden, 0% when revealed
+  math.lerp(102.0, 0.0, reveal)
+}
+
+// Parallax factor
+pub fn calculate_parallax(
+  scroll : Double,
+  element_top : Double,
+  element_bottom : Double,
+  speed~ : Double = 0.3
+) -> Double {
+  let progress = math.normalize_scroll(scroll, element_top, element_bottom)
+  (progress - 0.5) * speed * 100.0
+}
+
+// Calculate when element enters/exits viewport
+pub fn is_in_viewport(
+  scroll : Double,
+  element_top : Double,
+  element_height : Double,
+  viewport_height : Double,
+  offset~ : Double = 0.0
+) -> Bool {
+  let top = element_top - viewport_height + offset
+  let bottom = element_top + element_height - offset
+  scroll >= top && scroll <= bottom
+}

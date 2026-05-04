@@ -1,0 +1,7 @@
+node_modules/
+dist/
+_build/
+.moon/
+*.wasm
+.DS_Store
+*.log

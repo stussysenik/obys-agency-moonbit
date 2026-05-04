@@ -1,0 +1,66 @@
+package obys_agency/core/dom
+
+// All exported values are prefixed with "obys_" to avoid collisions
+// These are computed by Moonbit and consumed by the Svelte frontend
+// via ReScript bindings → reactive stores
+
+pub struct ComputedFrame {
+  preloader_pct : Double
+  preloader_x : Double
+  scroll_y : Double
+  smooth_y : Double
+  logo_w : Double
+  logo_y : Double
+  header_slide : Double
+  hero_title_lines : Array[Double]
+  hero_slide_progress : Double
+  about_reveal : Array[Double]
+  about_hover_state : Int
+  work_image_scale : Double
+  work_clip_progress : Double
+  grid_c : Double
+  grid_g : Double
+  viewport_w : Double
+  viewport_h : Double
+  delta_time : Double
+  fps : Double
+}
+
+pub fn ComputedFrame::new() -> ComputedFrame {
+  {
+    preloader_pct: 0.0,
+    preloader_x: -101.0,
+    scroll_y: 0.0,
+    smooth_y: 0.0,
+    logo_w: 13.0,
+    logo_y: 0.0,
+    header_slide: 110.0,
+    hero_title_lines: Array::new(capacity = 10),
+    hero_slide_progress: 0.0,
+    about_reveal: Array::new(capacity = 20),
+    about_hover_state: -1,
+    work_image_scale: 1.0,
+    work_clip_progress: 0.0,
+    grid_c: 0.0,
+    grid_g: 28.0,
+    viewport_w: 1440.0,
+    viewport_h: 900.0,
+    delta_time: 0.016,
+    fps: 60.0,
+  }
+}
+
+// CSS class toggles computed by Moonbit
+pub struct ClassToggles {
+  is_intro : Bool
+  is_spread : Bool
+  is_on : Bool
+  is_shrink : Bool
+  is_loaded : Bool
+  preloader_done : Bool
+  is_mobile : Bool
+}
+
+pub fn ClassToggles::new() -> ClassToggles {
+  { is_intro: false, is_spread: false, is_on: false, is_shrink: false, is_loaded: false, preloader_done: false, is_mobile: false }
+}

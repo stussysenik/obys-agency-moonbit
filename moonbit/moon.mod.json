@@ -1,0 +1,22 @@
+{
+  "name": "obys_agency/core",
+  "version": "0.1.0",
+  "readme": "README.mbt.md",
+  "repository": "",
+  "license": "Apache-2.0",
+  "keywords": ["animation", "wasm", "web"],
+  "description": "Obys Agency core engine - animation, text effects, physics, state machines in Moonbit",
+  "link": {
+    "wasm": {
+      "exports": [
+        "obys_agency/core/animation",
+        "obys_agency/core/easing",
+        "obys_agency/core/text",
+        "obys_agency/core/math",
+        "obys_agency/core/timeline",
+        "obys_agency/core/state",
+        "obys_agency/core/dom"
+      ]
+    }
+  }
+}

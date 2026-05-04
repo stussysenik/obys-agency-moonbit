@@ -1,0 +1,614 @@
+/* =====================================================
+   Obys Agency - Reverse-Engineered CSS
+   All animation values computed by Moonbit WASM engine
+   ===================================================== */
+
+:root {
+  --white: #fff;
+  --black: #000;
+  --m-x: 1.75rem;
+  --m-y: 1.75rem;
+  --g: 1.75rem;
+  --c: calc((100vw - (var(--m-x) * 2 + var(--g) * 11)) / 12);
+}
+
+html {
+  font-size: 0.694444vw;
+  -webkit-text-size-adjust: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--black);
+  font-family: 'Obys', serif;
+  overscroll-behavior: none;
+  letter-spacing: -0.01em;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.6s ease;
+}
+
+body.preloader-active {
+  overflow: hidden;
+}
+
+body.is-dark {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+#app {
+  width: 100%;
+  min-height: 100svh;
+}
+
+/* =====================================================
+   Preloader
+   ===================================================== */
+
+.preloader {
+  position: fixed;
+  z-index: 9996;
+  overflow: hidden;
+  pointer-events: all;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  transition: opacity 0.6s ease 0.3s, visibility 0.6s ease 0.3s;
+}
+
+.preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: var(--black);
+  top: 0;
+  left: 0;
+}
+
+.preloader-bar {
+  position: fixed;
+  overflow: hidden;
+  z-index: 9999;
+  width: 100%;
+  height: 2.5px;
+  top: 0;
+  left: 0;
+}
+
+.preloader-bar-inner {
+  background-color: var(--black);
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.preloader-pct {
+  position: absolute;
+  right: var(--m-x);
+  z-index: 1;
+  color: var(--white);
+  mix-blend-mode: difference;
+  overflow: hidden;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+}
+
+.preloader-pct span {
+  display: inline-block;
+}
+
+/* =====================================================
+   Logo
+   ===================================================== */
+
+.logo {
+  position: fixed;
+  top: calc(50% + var(--logo-y, 0px));
+  left: 50%;
+  transform: translate(-50%, calc(-50% + var(--logo-y1, 0px)));
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+  mix-blend-mode: difference;
+  color: #fff;
+  transition: color 0.4s ease-out;
+}
+
+.logo svg {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1;
+  overflow: visible;
+  width: 13rem;
+  transition: width 1.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.logo.is-spread .logo-l {
+  transform: translate(-137%);
+}
+
+.logo.is-spread .logo-r {
+  transform: translate(137%);
+}
+
+.logo-l,
+.logo-r {
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =====================================================
+   Header
+   ===================================================== */
+
+.header {
+  position: fixed;
+  top: var(--m-y);
+  inset-inline: var(--m-x);
+  display: flex;
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 9997;
+  justify-content: space-between;
+}
+
+.header-title {
+  max-width: calc(var(--c) * 2 + var(--g) * 2);
+  pointer-events: all;
+  overflow: hidden;
+  transition: max-width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header-title svg path {
+  transform: translateY(120%);
+}
+
+.header-right {
+  display: flex;
+  align-items: start;
+  gap: var(--g);
+}
+
+.header-right > * {
+  width: var(--c);
+}
+
+.header-menu {
+  display: flex;
+  pointer-events: all;
+  overflow: hidden;
+}
+
+.header-menu a {
+  position: relative;
+  height: 1.2lh;
+  line-height: 1;
+}
+
+.header-menu a:not(:last-child)::after {
+  content: ",\00a0";
+}
+
+.header-menu span {
+  position: relative;
+  overflow: hidden;
+}
+
+.header-menu span::before {
+  content: "";
+  position: absolute;
+  transform-origin: right;
+  will-change: transform;
+  border-bottom: 0.1rem solid;
+  width: 100%;
+  height: 1px;
+  transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+  bottom: 0;
+  left: 0;
+  transform: scaleX(0);
+}
+
+.header-menu a:hover span::before {
+  transform-origin: left;
+  transform: scaleX(1);
+}
+
+.header-time,
+.header-contact {
+  overflow: hidden;
+}
+
+.header-menu a,
+.header-time span,
+.header-contact span {
+  display: inline-block;
+}
+
+.header-contact {
+  text-align: right;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+/* =====================================================
+   Line Reveal Animation
+   ===================================================== */
+
+.ln_ {
+  overflow: hidden;
+  margin-left: -1px;
+  margin-right: -1px;
+}
+
+.ln {
+  position: relative;
+  will-change: transform;
+  padding-left: 1px;
+  padding-right: 1px;
+}
+
+span.ln,
+span.ln_ {
+  display: block;
+}
+
+._ln {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+/* Underline animation */
+.l {
+  overflow: hidden;
+  width: 100%;
+  height: 3px;
+}
+
+.l > div {
+  border-bottom: 1.34px solid;
+  width: 100%;
+  height: 1px;
+  will-change: transform;
+}
+
+/* =====================================================
+   Main Content
+   ===================================================== */
+
+main {
+  position: absolute;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+/* =====================================================
+   Hero Work Section
+   ===================================================== */
+
+.hero-section {
+  position: relative;
+  height: 200svh;
+}
+
+.hero-work {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.hero-work-slide {
+  position: absolute;
+  width: 100%;
+  height: 100svh;
+  top: 0;
+  left: 0;
+}
+
+.hero-work-title {
+  position: absolute;
+  top: 50%;
+  left: var(--g);
+  width: calc(var(--c) * 2 + var(--g) * 1);
+  overflow: hidden;
+  height: 25.25rem;
+  line-height: 1.2;
+  transform: translateY(-50%);
+  font-size: 4rem;
+  letter-spacing: -0.03em;
+}
+
+.hero-work-message {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--c) * 2 + var(--g) * 3);
+  width: calc(var(--c) * 10 + var(--g) * 9);
+  overflow: hidden;
+  pointer-events: none;
+  height: 1lh;
+  line-height: 1.2;
+  transform: translateY(-50%);
+}
+
+.hero-work-image {
+  position: absolute;
+  right: var(--g);
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(var(--c) * 5 + var(--g) * 4);
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-work-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =====================================================
+   About Section
+   ===================================================== */
+
+.about-section {
+  position: relative;
+  min-height: 150svh;
+  padding: 5rem 0;
+}
+
+.about-content {
+  position: relative;
+  padding: 5rem 0 0;
+  padding-inline: var(--g) 0;
+  letter-spacing: -0.03em;
+  box-sizing: border-box;
+  font-size: 4rem;
+  line-height: 1.18;
+}
+
+.about-content .ln_ {
+  margin-block-start: -1.5rem;
+  margin-block-end: -1.5rem;
+  padding-block-start: 0.5rem;
+  padding-block-end: 0.5rem;
+}
+
+.about-text {
+  width: calc(var(--c) * 7.525 + var(--g) * 6);
+}
+
+.about-underline {
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.about-underline:hover {
+  color: #c9c9c9;
+}
+
+.about-hover-image {
+  position: fixed;
+  top: var(--m-y);
+  right: var(--g);
+  width: calc(var(--c) * 3 + var(--g) * 2);
+  aspect-ratio: 0.77;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.about-hover-image.visible {
+  opacity: 1;
+}
+
+.about-hover-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 5rem var(--g) 2rem;
+}
+
+.about-footer a {
+  position: relative;
+}
+
+.about-footer a span:last-child {
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  bottom: 0;
+  left: 0;
+}
+
+.about-footer a span:last-child::before {
+  content: "";
+  position: relative;
+  display: block;
+  transform-origin: right;
+  border-bottom: 1.34px solid;
+  width: 100%;
+  height: 1px;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scaleX(0);
+}
+
+.about-footer a:hover span:last-child::before {
+  transform-origin: left;
+  transform: scaleX(1);
+}
+
+/* =====================================================
+   Work Section (Portfolio)
+   ===================================================== */
+
+.work-section {
+  position: relative;
+  min-height: 100svh;
+  padding: var(--g);
+  display: grid;
+  grid-template-columns: repeat(12, var(--c));
+  gap: 4rem var(--g);
+}
+
+.work-item {
+  position: relative;
+  grid-row: var(--gr);
+  grid-column: var(--gc);
+  opacity: 0;
+}
+
+.work-item.visible {
+  opacity: 1;
+}
+
+.work-item-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.work-item-image::before {
+  content: "";
+  position: absolute;
+  opacity: 0;
+  z-index: 1;
+  border: 0.1rem solid rgba(0, 0, 0, 0.1);
+  inset: 0.1rem;
+  transition: opacity 0.3s;
+}
+
+.work-item:hover .work-item-image::before {
+  opacity: 1;
+}
+
+.work-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-item:hover .work-item-image img {
+  transform: scale(1.05);
+}
+
+/* =====================================================
+   Footer
+   ===================================================== */
+
+.footer {
+  position: relative;
+  display: flex;
+  clip-path: inset(0 0 0 0);
+  align-items: flex-end;
+  width: 100%;
+  padding: 25rem var(--g) var(--g);
+  box-sizing: border-box;
+}
+
+.footer-l {
+  flex: 1;
+}
+
+.footer-l svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.footer-r {
+  align-self: flex-start;
+}
+
+/* =====================================================
+   Scrollbar & Utilities
+   ===================================================== */
+
+.sr-only {
+  clip-path: inset(50%);
+  white-space: nowrap;
+  position: absolute;
+  overflow: hidden;
+  border-width: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+}
+
+/* =====================================================
+   Responsive
+   ===================================================== */
+
+@media (max-width: 1300px) {
+  .work-section {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  html {
+    font-size: 1.041667vw;
+  }
+  .work-section {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .about-content {
+    font-size: 2.5rem;
+  }
+  .hero-work-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .work-section {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .hero-work-message {
+    display: none;
+  }
+  .hero-work-title {
+    font-size: 2rem;
+    width: calc(var(--c) * 4 + var(--g) * 3);
+  }
+}
+
+/* =====================================================
+   Logo SVG inline styles
+   ===================================================== */
+
+.logo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

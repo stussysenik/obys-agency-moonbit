@@ -1,0 +1,145 @@
+package obys_agency/core/state
+
+pub type PageSection {
+  Preloader
+  Intro
+  HeroWorkSlide0
+  HeroWorkSlide1
+  HeroWorkSlide2
+  AboutSection
+  Portfolio
+  Contact
+}
+
+pub type SiteState {
+  current_section : PageSection
+  preloader_progress : Double
+  preloader_complete : Bool
+  header_visible : Bool
+  logo_state : Int
+  scroll_y : Double
+  smooth_scroll_y : Double
+  viewport_height : Double
+  viewport_width : Double
+  is_mobile : Bool
+  menu_open : Bool
+  current_work_slide : Int
+  hovered_about_item : Int
+}
+
+pub fn SiteState::new() -> SiteState {
+  {
+    current_section: Preloader,
+    preloader_progress: 0.0,
+    preloader_complete: false,
+    header_visible: false,
+    logo_state: 0,
+    scroll_y: 0.0,
+    smooth_scroll_y: 0.0,
+    viewport_height: 800.0,
+    viewport_width: 1440.0,
+    is_mobile: false,
+    menu_open: false,
+    current_work_slide: 0,
+    hovered_about_item: -1,
+  }
+}
+
+pub fn SiteState::set_preloader_progress(self : SiteState, progress : Double) -> SiteState {
+  { ..self, preloader_progress: math.clamp(progress, 0.0, 1.0), preloader_complete: progress >= 1.0 }
+}
+
+pub fn SiteState::set_scroll(self : SiteState, scroll_y : Double, smooth_scroll_y : Double) -> SiteState {
+  { ..self, scroll_y, smooth_scroll_y }
+}
+
+pub fn SiteState::set_viewport(self : SiteState, width : Double, height : Double) -> SiteState {
+  { ..self, viewport_width: width, viewport_height: height }
+}
+
+pub fn SiteState::set_section(self : SiteState, section : PageSection) -> SiteState {
+  { ..self, current_section: section }
+}
+
+// State machine - purely functional transitions
+pub fn state_machine_transition(
+  state : SiteState,
+  event : String
+) -> SiteState {
+  match event {
+    "preloader_complete" => {
+      { ..state, preloader_complete: true, preloader_progress: 1.0, current_section: Intro }
+    }
+    "enter_work" => {
+      { ..state, current_section: HeroWorkSlide0, header_visible: true }
+    }
+    "next_work_slide" => {
+      let next = if state.current_work_slide < 2 { state.current_work_slide + 1 } else { 0 }
+      { ..state, current_work_slide: next }
+    }
+    "enter_about" => {
+      { ..state, current_section: AboutSection }
+    }
+    "enter_portfolio" => {
+      { ..state, current_section: Portfolio }
+    }
+    "enter_contact" => {
+      { ..state, current_section: Contact }
+    }
+    "toggle_menu" => {
+      { ..state, menu_open: !state.menu_open }
+    }
+    "logo_spread" => {
+      { ..state, logo_state: 1 }
+    }
+    "logo_shrink" => {
+      { ..state, logo_state: 0 }
+    }
+    _ => state
+  }
+}
+
+// Calculate CSS grid values from viewport width
+pub fn calculate_css_grid(width : Double) -> CssGridConfig {
+  let m_x = 28.0
+  let gap = 28.0
+  let columns = 12
+  let column_width = (width - (m_x * 2.0 + gap * (columns - 1).to_double())) / columns.to_double()
+  {
+    m_x,
+    m_y: 28.0,
+    gap,
+    columns,
+    column_width,
+    viewport_width: width,
+    root_font_size: width * 0.00694444,
+  }
+}
+
+pub struct CssGridConfig {
+  m_x : Double
+  m_y : Double
+  gap : Double
+  columns : Int
+  column_width : Double
+  viewport_width : Double
+  root_font_size : Double
+}
+
+pub fn CssGridConfig::to_css_vars(self : CssGridConfig) -> String {
+  "--m-x: " + self.m_x.to_string() + "px; " +
+  "--m-y: " + self.m_y.to_string() + "px; " +
+  "--g: " + self.gap.to_string() + "px; " +
+  "--c: " + self.column_width.to_string() + "px;"
+}
+
+pub struct PerformanceMetrics {
+  fps : Double
+  frame_time : Double
+  scroll_lag : Double
+  wasm_compute_time : Double
+}
+
+pub fn PerformanceMetrics::new() -> PerformanceMetrics {
+  { fps: 0.0, frame_time: 0.0, scroll_lag: 0.0, wasm_compute_time: 0.0 }
+}
